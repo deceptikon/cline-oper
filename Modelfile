@@ -1,14 +1,18 @@
 FROM gpt-oss:20b
 
 # ---------------- CONFIGURATION ----------------
-# Increased context for better code understanding
-PARAMETER num_ctx 16384
-# Lower temperature for more consistent tool usage
+# Optimized for RTX 3050 6GB VRAM + 32GB RAM
+PARAMETER num_ctx 6144
+# Keep temperature low for consistent tool usage
 PARAMETER temperature 0.2
-# Higher top_p for better reasoning while maintaining consistency
+# Balanced top_p for reasoning
 PARAMETER top_p 0.9
-# Reduce repetition penalty to avoid breaking XML structure
+# Conservative repeat penalty to maintain XML structure
 PARAMETER repeat_penalty 1.05
+# Memory optimization parameters
+PARAMETER num_batch 256
+PARAMETER num_predict 2048
+PARAMETER num_gpu 1
 # Stop tokens to prevent model rambling
 PARAMETER stop "</read_file>"
 PARAMETER stop "</execute_command>"
